@@ -1,55 +1,131 @@
 <ion-header [translucent]="true">
   <ion-toolbar color="primary">
-    <ion-title>📊 Cálculo de Média</ion-title>
+    <ion-title>
+      🚚 Aplicativo de Transporte de Cargas
+    </ion-title>
   </ion-toolbar>
 </ion-header>
 
 <ion-content [fullscreen]="true" class="ion-padding">
 
-  <ion-card>
-    <ion-card-header>
-      <ion-card-title>Digite suas notas</ion-card-title>
-      <ion-card-subtitle>Informe 4 valores para calcular a média</ion-card-subtitle>
-    </ion-card-header>
+  <h2 style="text-align:center; margin-bottom:10px;">
+    Cálculo de Frete
+  </h2>
 
-    <ion-card-content>
+  <p style="text-align:center; margin-bottom:20px; color:gray;">
+    Preencha os dados abaixo
+  </p>
 
-      <ion-item>
-        <ion-label position="stacked">Nota 1</ion-label>
-        <ion-input [(ngModel)]="nota1" type="number" placeholder="Ex: 7.5"></ion-input>
-      </ion-item>
+  <!-- TRANSPORTE -->
+  <ion-item>
+    <ion-input 
+      label="DIGITE QUANTOS QUILOMETROS" 
+      labelPlacement="floating" 
+      [(ngModel)]="valor">
+    </ion-input>
+  </ion-item>
 
-      <ion-item>
-        <ion-label position="stacked">Nota 2</ion-label>
-        <ion-input [(ngModel)]="nota2" type="number" placeholder="Ex: 8.0"></ion-input>
-      </ion-item>
+  <br>
 
-      <ion-item>
-        <ion-label position="stacked">Nota 3</ion-label>
-        <ion-input [(ngModel)]="nota3" type="number" placeholder="Ex: 6.5"></ion-input>
-      </ion-item>
+  <ion-label><strong>Tipo de Transporte</strong></ion-label>
 
-      <ion-item>
-        <ion-label position="stacked">Nota 4</ion-label>
-        <ion-input [(ngModel)]="nota4" type="number" placeholder="Ex: 9.0"></ion-input>
-      </ion-item>
+  <ion-radio-group [(ngModel)]="qtdQ">
 
-      <ion-button expand="block" color="primary" (click)="media()" class="ion-margin-top">
-        Calcular Média
-      </ion-button>
+    <ion-item>
+      <ion-radio value="l"></ion-radio>
+      <ion-label>Transporte Leve - R$ 1,50/km</ion-label>
+    </ion-item>
 
-    </ion-card-content>
-  </ion-card>
+    <ion-item>
+      <ion-radio value="o"></ion-radio>
+      <ion-label>Transporte Médio - R$ 3,00/km</ion-label>
+    </ion-item>
 
-  <ion-card *ngIf="calc">
-    <ion-card-header>
-      <ion-card-title>Resultado</ion-card-title>
-    </ion-card-header>
+    <ion-item>
+      <ion-radio value="p"></ion-radio>
+      <ion-label>Transporte Pesado - R$ 6,00/km</ion-label>
+    </ion-item>
 
-    <ion-card-content>
-      <h2>Média: <strong>{{ calc }}</strong></h2>
-      <p>Status: <strong>{{ nota }}</strong></p>
-    </ion-card-content>
-  </ion-card>
+  </ion-radio-group>
+
+  <br>
+
+  <!-- ADICIONAIS -->
+  <ion-label><strong>Adicionais</strong></ion-label>
+
+  <ion-item lines="none">
+    <ion-radio-group [(ngModel)]="primeiro">
+      <ion-radio value="s"></ion-radio>
+      <ion-label>Seguro da carga (+10%)</ion-label>
+    </ion-radio-group>
+  </ion-item>
+
+  <ion-item lines="none">
+    <ion-radio-group [(ngModel)]="segundo">
+      <ion-radio value="a"></ion-radio>
+      <ion-label>Ajudante (R$ 80/h)</ion-label>
+    </ion-radio-group>
+  </ion-item>
+
+  <ion-item>
+    <ion-input 
+      label="QUANTAS HORAS DESEJA" 
+      labelPlacement="floating"
+      [(ngModel)]="hora" 
+      type="number">
+    </ion-input>
+  </ion-item>
+
+  <ion-item lines="none">
+    <ion-radio-group [(ngModel)]="terceiro">
+      <ion-radio value="es"></ion-radio>
+      <ion-label>Embalagem (+R$50)</ion-label>
+    </ion-radio-group>
+  </ion-item>
+
+  <br>
+
+  <!-- PAGAMENTO -->
+  <ion-label><strong>Formas de Pagamento</strong></ion-label>
+
+  <ion-radio-group [(ngModel)]="pix">
+
+    <ion-item>
+      <ion-radio value="pb"></ion-radio>
+      <ion-label>Pix</ion-label>
+    </ion-item>
+
+  </ion-radio-group>
+
+  <ion-radio-group [(ngModel)]="credito">
+
+    <ion-item>
+      <ion-radio value="cre"></ion-radio>
+      <ion-label>Crédito</ion-label>
+    </ion-item>
+
+  </ion-radio-group>
+
+  <br>
+
+  
+  <br>
+
+  <!-- BOTÃO -->
+  <ion-button 
+    id="present-alert" 
+    expand="block" 
+    color="success"
+    (click)="calcularTransporte()">
+    Converter
+  </ion-button>
+
+  <!-- RESULTADO -->
+  <ion-alert
+    trigger="present-alert"
+    header="Valor convertido"
+    message="{{totalres}}"
+    [buttons]="['OK']">
+  </ion-alert>
 
 </ion-content>
