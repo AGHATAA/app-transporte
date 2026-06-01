@@ -1,0 +1,55 @@
+<ion-header [translucent]="true">
+  <ion-toolbar color="primary">
+    <ion-title>📊 Cálculo de Média</ion-title>
+  </ion-toolbar>
+</ion-header>
+
+<ion-content [fullscreen]="true" class="ion-padding">
+
+  <ion-card>
+    <ion-card-header>
+      <ion-card-title>Digite suas notas</ion-card-title>
+      <ion-card-subtitle>Informe 4 valores para calcular a média</ion-card-subtitle>
+    </ion-card-header>
+
+    <ion-card-content>
+
+      <ion-item>
+        <ion-label position="stacked">Nota 1</ion-label>
+        <ion-input [(ngModel)]="nota1" type="number" placeholder="Ex: 7.5"></ion-input>
+      </ion-item>
+
+      <ion-item>
+        <ion-label position="stacked">Nota 2</ion-label>
+        <ion-input [(ngModel)]="nota2" type="number" placeholder="Ex: 8.0"></ion-input>
+      </ion-item>
+
+      <ion-item>
+        <ion-label position="stacked">Nota 3</ion-label>
+        <ion-input [(ngModel)]="nota3" type="number" placeholder="Ex: 6.5"></ion-input>
+      </ion-item>
+
+      <ion-item>
+        <ion-label position="stacked">Nota 4</ion-label>
+        <ion-input [(ngModel)]="nota4" type="number" placeholder="Ex: 9.0"></ion-input>
+      </ion-item>
+
+      <ion-button expand="block" color="primary" (click)="media()" class="ion-margin-top">
+        Calcular Média
+      </ion-button>
+
+    </ion-card-content>
+  </ion-card>
+
+  <ion-card *ngIf="calc">
+    <ion-card-header>
+      <ion-card-title>Resultado</ion-card-title>
+    </ion-card-header>
+
+    <ion-card-content>
+      <h2>Média: <strong>{{ calc }}</strong></h2>
+      <p>Status: <strong>{{ nota }}</strong></p>
+    </ion-card-content>
+  </ion-card>
+
+</ion-content>
